@@ -1,233 +1,179 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sponsor Ol | Sunucunuz</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <style>
-    :root {
-      --bg: #0a0a14;
-      --card: #141422;
-      --accent: #00eaff;
-      --gold: #ffea00;
-      --text: #f0f0ff;
-      --border: #2a2a44;
-    }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: radial-gradient(circle at 20% 30%, #1a0033 0%, #0a0a14 70%);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsorluk Paneli | Sunucu Adı</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #2193b0;
+            --bronze: #cd7f32;
+            --silver: #c0c0c0;
+            --gold: #ffd700;
+            --diamond: #b9f2ff;
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+        }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(60px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.9); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 0 20px rgba(0, 234, 255, 0.4); }
-      50%      { box-shadow: 0 0 50px rgba(0, 234, 255, 0.8); }
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    header {
-      text-align: center;
-      padding: 120px 20px 80px;
-      opacity: 0;
-      animation: fadeInScale 1.6s ease-out forwards;
-    }
-    h1 {
-      font-size: 5rem;
-      font-weight: 900;
-      background: linear-gradient(90deg, #00eaff, #ffea00, #00eaff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 40px rgba(0,234,255,0.6);
-      letter-spacing: -2px;
-    }
-    .subtitle {
-      font-size: 1.6rem;
-      opacity: 0.9;
-      margin-top: 20px;
-      letter-spacing: 2px;
-    }
+        .header {
+            padding: 50px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
 
-    .packages {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 40px;
-      margin: 100px 0;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-      opacity: 0;
-      transform: translateY(80px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-    }
-    .card:nth-child(1) { animation: fadeInUp 1.2s ease-out forwards 0.5s; }
-    .card:nth-child(2) { animation: fadeInUp 1.2s ease-out forwards 0.7s; }
-    .card:nth-child(3) { animation: fadeInUp 1.2s ease-out forwards 0.9s; }
-    .card:nth-child(4) { animation: fadeInUp 1.2s ease-out forwards 1.1s; }
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, border 0.3s;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
 
-    .card:hover {
-      transform: translateY(-20px) scale(1.04);
-      box-shadow: 0 40px 90px rgba(0,234,255,0.35);
-      border-color: var(--accent);
-    }
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
 
-    .card-header {
-      padding: 35px;
-      text-align: center;
-      font-size: 2.8rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-    .bronze { background: linear-gradient(135deg, #3a3a3a, #111); color: #d0d0d0; }
-    .silver  { background: linear-gradient(135deg, #80c4ff, #2a6099); color: white; }
-    .gold    { background: linear-gradient(135deg, #ffea00, #b8860b); color: #000; }
-    .elmas   { background: linear-gradient(135deg, #00ff9d, #006644); color: #000; text-shadow: 0 0 15px #000; }
+        .bronze { border-top: 5px solid var(--bronze); }
+        .silver { border-top: 5px solid var(--silver); }
+        .gold { border-top: 5px solid var(--gold); }
+        .diamond { border-top: 5px solid var(--diamond); }
 
-    .features {
-      padding: 35px 30px;
-      list-style: none;
-    }
-    .features li {
-      margin: 20px 0;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-    }
-    .features i {
-      color: var(--accent);
-      margin-right: 16px;
-      font-size: 1.5rem;
-      min-width: 28px;
-    }
+        .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
 
-    .price {
-      text-align: center;
-      padding: 30px;
-      font-size: 3rem;
-      font-weight: 900;
-      background: rgba(0,0,0,0.4);
-      border-top: 1px solid var(--border);
-    }
+        .features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 30px;
+        }
 
-    .buy-btn {
-      display: block;
-      margin: 30px auto;
-      padding: 18px 60px;
-      background: linear-gradient(90deg, var(--accent), #00b3ff);
-      color: #000;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.4rem;
-      border-radius: 60px;
-      transition: all 0.5s;
-      text-align: center;
-      max-width: 280px;
-      box-shadow: 0 10px 30px rgba(0,234,255,0.5);
-    }
-    .buy-btn:hover {
-      transform: scale(1.1) translateY(-5px);
-      box-shadow: 0 20px 60px rgba(0,234,255,0.8);
-      animation: glowPulse 1.8s infinite;
-    }
+        .features li {
+            margin: 10px 0;
+            color: #ccc;
+        }
 
-    footer {
-      text-align: center;
-      padding: 80px 20px;
-      opacity: 0.7;
-      font-size: 1rem;
-      border-top: 1px solid #222;
-    }
+        .features li i {
+            color: #00ff9d;
+            margin-right: 10px;
+        }
 
-    @media (max-width: 768px) {
-      h1 { font-size: 3.8rem; }
-      .packages { gap: 30px; }
-      .card { margin: 0 15px; }
-    }
-  </style>
+        .buy-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: var(--secondary);
+            box-shadow: 0 0 15px var(--secondary);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #ff4b2b;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Sponsor Ol</h1>
-    <p class="subtitle">Destek ver, efsane avantajlar kap! ⚡</p>
-  </header>
+<div class="header">
+    <h1>✦ SPONSORLUK PAKETLERİ ✦</h1>
+    <p>Sunucumuzu destekle, eşsiz avantajların sahibi ol!</p>
+</div>
 
-  <div class="container">
-    <div class="packages">
-      <div class="card">
-        <div class="card-header bronze">BRONZE</div>
-        <ul class="features">
-          <li><i class="fas fa-tag"></i> Özel Bronze Tag</li>
-          <li><i class="fas fa-home"></i> +5 Ekstra Home</li>
-          <li><i class="fas fa-plane"></i> Günlük 1 Saat Fly</li>
-          <li><i class="fas fa-palette"></i> Özel Nick & Me Renkleri</li>
-        </ul>
+<div class="container">
+    <div class="package-card bronze">
+        <h2>BRONZE</h2>
         <div class="price">149 TL</div>
-        <a href="https://sunucunuz.tebex.io/package/XXXXXX" class="buy-btn">SATIN AL</a>
-      </div>
-
-      <div class="card">
-        <div class="card-header silver">SILVER</div>
         <ul class="features">
-          <li><i class="fas fa-tag"></i> Silver Tag + Glow Efekt</li>
-          <li><i class="fas fa-plane"></i> Lobby'de Sınırsız Uçuş</li>
-          <li><i class="fas fa-home"></i> +15 Home</li>
-          <li><i class="fas fa-gift"></i> Aylık Silver Kit</li>
-          <li><i class="fas fa-bolt"></i> Öncelikli Sıra Atlama</li>
+            <li><i class="fas fa-check"></i> Bronze Tagı</li>
+            <li><i class="fas fa-check"></i> +5 Home Hakkı</li>
+            <li><i class="fas fa-check"></i> Günlük 1 Saat Fly</li>
         </ul>
-        <div class="price">349 TL</div>
-        <a href="https://sunucunuz.tebex.io/package/XXXXXX" class="buy-btn">SATIN AL</a>
-      </div>
-
-      <div class="card">
-        <div class="card-header gold">GOLD</div>
-        <ul class="features">
-          <li><i class="fas fa-tag"></i> Gold Tag + Animasyonlu Glow</li>
-          <li><i class="fas fa-plane"></i> Her Yerde Fly</li>
-          <li><i class="fas fa-infinity"></i> Sınırsız Home</li>
-          <li><i class="fas fa-coins"></i> 1500 Token / Ay</li>
-          <li><i class="fas fa-crown"></i> VIP Sıra & Özel Komutlar</li>
-        </ul>
-        <div class="price">749 TL</div>
-        <a href="https://sunucunuz.tebex.io/package/XXXXXX" class="buy-btn">SATIN AL</a>
-      </div>
-
-      <div class="card">
-        <div class="card-header elmas">★ ELMAS ★</div>
-        <ul class="features">
-          <li><i class="fas fa-tag"></i> Elmas Animasyonlu Tag</li>
-          <li><i class="fas fa-coins"></i> 5000 Token / Ay</li>
-          <li><i class="fas fa-door-open"></i> Özel Oda & NPC Erişimi</li>
-          <li><i class="fas fa-paint-brush"></i> Gradient İsim Rengi</li>
-          <li><i class="fab fa-discord"></i> Discord Özel VIP Rol</li>
-        </ul>
-        <div class="price">1499 TL</div>
-        <a href="https://sunucunuz.tebex.io/package/XXXXXX" class="buy-btn">SATIN AL</a>
-      </div>
+        <a href="#" class="buy-btn">SATIN AL</a>
     </div>
 
-    <footer>
-      Sunucuyu desteklediğin için teşekkürler! • Discord: discord.gg/XXXXXX • IP: play.sunucunuz.com
-    </footer>
-  </div>
+    <div class="package-card silver">
+        <div class="badge">POPÜLER</div>
+        <h2>SILVER</h2>
+        <div class="price">349 TL</div>
+        <ul class="features">
+            <li><i class="fas fa-check"></i> Silver + Glow Tagı</li>
+            <li><i class="fas fa-check"></i> Lobby Sınırsız Fly</li>
+            <li><i class="fas fa-check"></i> +15 Home Hakkı</li>
+        </ul>
+        <a href="#" class="buy-btn">SATIN AL</a>
+    </div>
+
+    <div class="package-card gold">
+        <h2>GOLD</h2>
+        <div class="price">749 TL</div>
+        <ul class="features">
+            <li><i class="fas fa-check"></i> Gold Animasyonlu Tag</li>
+            <li><i class="fas fa-check"></i> Sınırsız Her Yerde Fly</li>
+            <li><i class="fas fa-check"></i> Aylık 1500 Token</li>
+        </ul>
+        <a href="#" class="buy-btn">SATIN AL</a>
+    </div>
+
+    <div class="package-card diamond">
+        <div class="badge">ULTIMATE</div>
+        <h2>ELMAS</h2>
+        <div class="price">1499 TL</div>
+        <ul class="features">
+            <li><i class="fas fa-check"></i> Elmas Animasyonlu Tag</li>
+            <li><i class="fas fa-check"></i> Özel Oda & NPC</li>
+            <li><i class="fas fa-check"></i> Gradient İsim</li>
+        </ul>
+        <a href="#" class="buy-btn">SATIN AL</a>
+    </div>
+</div>
+
+<div style="margin-bottom: 50px; text-align: center;">
+    <p><i class="fab fa-discord"></i> Destek için Discord sunucumuza katılmayı unutmayın!</p>
+</div>
 
 </body>
 </html>
